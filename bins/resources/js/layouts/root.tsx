@@ -1,15 +1,11 @@
-import { cn } from "@/lib/utils";
-import "@/app/globals.css";
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import Link from "next/link";
+import { Link } from "@heroui/react";
 import ClientOnly from "@/ui/client-only";
 import CopyRight from "@/ui/copyright";
 import ThemeSwitch from "@/ui/theme-switch";
 import { WebMCP } from "@/webmcp";
-import Providers from "../providers";
+import Providers from "./providers";
 
-export const metadata: Metadata = {
+export const metadata = {
   title: { default: "Check your bin days - Bins", template: "%s - Bins" },
   description: "Find out when each of your bins are scheduled to be emptied",
   metadataBase: new URL("https://bins.felixyeung.com"),
@@ -34,29 +30,13 @@ export const metadata: Metadata = {
   },
 };
 
-const GeistSans = Geist({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-geist-sans",
-});
-
-const GeistMono = Geist_Mono({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-geist-mono",
-});
-
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={cn(GeistSans.variable, GeistMono.variable)}
-      suppressHydrationWarning
-    >
+    <html lang="en" suppressHydrationWarning>
       <body>
         <Providers>
           <ClientOnly>

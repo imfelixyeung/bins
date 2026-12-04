@@ -7,8 +7,7 @@ import {
 } from "@heroui/react";
 import { capitalCase } from "change-case";
 import { format, isAfter } from "date-fns";
-import { Trash2Icon } from "lucide-react";
-import Link from "next/link";
+import { Link, Trash2Icon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { SearchJobsSchema } from "@/v2api/client";
 import Address from "./address";

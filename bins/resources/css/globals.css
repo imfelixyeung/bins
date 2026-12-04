@@ -1,6 +1,12 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 
+@source "../js";
+
+@source not "../../src";
+@source not "../../storage";
+@source not "../../target";
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @utility container {

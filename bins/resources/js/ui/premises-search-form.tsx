@@ -35,8 +35,6 @@ import {
   Trash2Icon,
   TrashIcon,
 } from "lucide-react";
-import { PrefetchKind } from "next/dist/client/components/router-reducer/router-reducer-types";
-import { useRouter } from "next/navigation";
 import { useQueryState } from "nuqs";
 import { useEffect, useRef } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -70,7 +68,6 @@ const PremisesSearchForm = () => {
   const queryClient = useQueryClient();
   const randomPremisesQuery = useRandomPremisesQuery();
 
-  const router = useRouter();
   const [postcode, setPostcode] = useQueryState("postcode", {
     defaultValue: "",
   });
@@ -104,17 +101,14 @@ const PremisesSearchForm = () => {
         }),
       )
       .catch(() => void null);
-    router.prefetch(`/premises?id=${selectedPremisesId}`, {
-      kind: PrefetchKind.FULL,
-    });
-  }, [queryClient, router, selectedPremisesId]);
+  }, [queryClient, selectedPremisesId]);
 
   const onSubmitPostcode = async (data: PostcodeFormData) => {
     setPostcode(data.postcode);
   };
 
   const onSubmitPremises = async (data: PremisesFormData) => {
-    router.push(`/premises?id=${data.premises}`);
+    window.location.href = `/premises?id=${data.premises}`;
   };
 
   const onSupriseMe = async () => {

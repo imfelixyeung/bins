@@ -1,8 +1,7 @@
 "use client";
 
-import { Button, Surface, Typography } from "@heroui/react";
+import { Button, Link, Surface, Typography } from "@heroui/react";
 import { MapPinHouseIcon, XIcon } from "lucide-react";
-import Link from "next/link";
 import { getTwoLineFullAddress } from "@/functions/format-address";
 import { useSavedPremises } from "@/hooks/use-saved-premises";
 
@@ -36,7 +35,6 @@ const RecentPremises = () => {
                   <Link
                     href={`/premises?id=${premises.id}`}
                     className="after:absolute after:inset-0 grow"
-                    prefetch
                   >
                     <Typography.Heading
                       level={3}
